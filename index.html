@@ -916,7 +916,7 @@ function buildTicketData(id, asDraft = false) {
     dayNight:   nightFlag ? '야간' : '주간',
     location,
     replyNeed,
-    procedureSubtask: replyNeed.includes('절차서') ? 'Y' : 'N',
+    procedureSubtask: replyNeed.includes('작업자') && replyNeed.includes('절차서') ? 'Y' : 'N',
     assignees: get('assignees'),
     techStack,
     remark: get('remark'),
