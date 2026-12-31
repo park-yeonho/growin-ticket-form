@@ -635,7 +635,8 @@ function createTicketCard(data, num, mailBodyOriginal, total) {
     ['DB Maintenance','DB Maint.'],['DB TroubleShooting','DB TS'],
     ['DB Migration','DB Mig.'],['DB Consulting','DB Con.'],
     ['WEB/WAS','WEB/WAS'],['Jmeter','Jmeter'],
-    ['Kubernetes','K8s'],['CI/CD','CI/CD']
+    ['Kubernetes','K8s'],['CI/CD','CI/CD'],
+    ['proxmox','Proxmox'],['ceph','Ceph']
   ].map(([v, label]) => {
     const active = (data.techStack || []).includes(v) ? 'active' : '';
     return `<div class="pill ${active}" data-value="${v}" onclick="togglePill(this,'${id}_tech')">${label}</div>`;
@@ -667,7 +668,7 @@ function createTicketCard(data, num, mailBodyOriginal, total) {
     <div class="ticket-body">
 
       <div class="field">
-        <label>📝 작업명 <span class="required">*</span></label>
+        <label>📝 TASK명 <span class="required">*</span></label>
         <input type="text" id="${id}_title" value="${esc(data.taskName || '')}" placeholder="예) VPN 접속 장애" required>
       </div>
 
@@ -972,7 +973,7 @@ function submitTicket(id) {
   const replyNeed   = getActiveValues(`${id}_reply`);
   const contractType = getActiveValue(`${id}_contract`);
 
-  if (!title)    { showToast('작업명을 입력하세요', 'error'); return; }
+  if (!title)    { showToast('TASK명을 입력하세요', 'error'); return; }
   if (!customer) { showToast('고객사를 입력하세요', 'error'); return; }
   if (!contractType) { showToast('계약유형을 선택하세요', 'error'); return; }
   if (!replyNeed.length) { showToast('회신필요항목을 선택하세요', 'error'); return; }
@@ -1002,7 +1003,7 @@ function submitAllTickets() {
 
   for (const id of ids) {
     const get = (suffix) => document.getElementById(`${id}_${suffix}`)?.value?.trim() || '';
-    if (!get('title'))    { showToast('작업명을 입력하세요', 'error'); return; }
+    if (!get('title'))    { showToast('TASK명을 입력하세요', 'error'); return; }
     if (!get('customer')) { showToast('고객사를 입력하세요', 'error'); return; }
     if (!getActiveValue(`${id}_contract`)) { showToast('계약유형을 선택하세요', 'error'); return; }
     if (!getActiveValues(`${id}_reply`).length) { showToast('회신필요항목을 선택하세요', 'error'); return; }
